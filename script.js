@@ -76,7 +76,7 @@ const products = [
   },
   {
     id: '4',
-    ativo: true,
+    ativo: false,
     name: 'Brinco argola grande cravejado em zircônia',
     category: 'Brincos',
     price: 'R$ 89,90',
@@ -126,10 +126,10 @@ const products = [
   },
   {
     id: '9',
-    ativo: true,
+    ativo: false,
     name: 'Colar coração ônix e Brinco gota ônix',
     category: 'Conjuntos',
-    price: '',
+    price: 'R$ 149,90',
     tagline: 'O contraste marcante e elegante da pedra ônix.',
     desc: 'Combinação sofisticada que une o colar com pingente de coração e o brinco em formato de gota na tonalidade ônix. Peças intensas e atemporais para looks cheios de estilo.',
     image: 'image/colarebrinco.jpg'
@@ -516,7 +516,7 @@ const products = [
   },
   {
     id: '48',
-    ativo: true,
+    ativo: false,
     name: 'Brinco argola lisa tamanho M',
     category: 'Brincos',
     price: 'R$ 68,99',
@@ -636,7 +636,7 @@ const products = [
   },
   {
     id: '60',
-    ativo: true,
+    ativo: false,
     name: 'Brinco argola quadrada tamanho P',
     category: 'Brincos',
     price: 'R$ 59,98',
