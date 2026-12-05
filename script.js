@@ -146,7 +146,7 @@ const products = [
   },
   {
     id: '11',
-    ativo: true,
+    ativo: false,
     name: 'Conjunto gota zircônia ',
     category: 'Conjuntos',
     price: 'R$ 149,99',
@@ -216,7 +216,7 @@ const products = [
   },
   {
     id: '18',
-    ativo: true,
+    ativo: false,
     name: 'Conjunto pérola',
     category: 'Conjuntos',
     price: 'R$ 149,90',
@@ -866,14 +866,15 @@ const products = [
     desc: 'Em tamanho compacto e encantador, o trevinho com pedra ônix combina charme discreto, proteção simbólica e acabamento impecável.',
     image: 'image/brincotrevinho.jpg'
   },
-  {
+
+ {
     id: '83',
     ativo: true,
     name: 'Brinco argola pérola',
     category: 'Brincos',
     price: 'R$ 76,98',
-    tagline: '...',
-    desc: '...',
+    tagline: 'O charme clássico das pérolas aliado à leveza da argola.',
+    desc: 'Uma releitura delicada e atemporal que une o brilho suave das pérolas ao movimento elegante das argolas. Uma peça feminina e versátil para iluminar produções do dia a dia ou eventos.',
     image: 'image/brincoargolaperola.jpg'
   },
   {
@@ -882,29 +883,39 @@ const products = [
     name: 'Brinco trevo madre pérola',
     category: 'Brincos',
     price: 'R$ 74,98',
-    tagline: '...',
-    desc: '...',
+    tagline: 'Delicadeza natural e sorte em um design icônico.',
+    desc: 'Com acabamento em madrepérola de brilho furta-cor sutil, o formato de trevo traz sofisticação e suavidade ao rosto. Uma semijoia refinada e coringa para todas as ocasiões.',
     image: 'image/brincotrevomadre.jpg'
   },
-    {
+  {
     id: '85',
     ativo: true,
     name: 'Brinco infantil trevo colorido',
     category: 'Infantis',
     price: 'R$ 56,98',
-    tagline: '...',
-    desc: '...',
+    tagline: 'Alegria, cor e delicadeza pensadas para as pequenas.',
+    desc: 'Pequeno, leve e encantador, este brinco traz o formato lúdico de trevo com detalhes coloridos que iluminam o visual infantil com muito conforto e segurança.',
     image: 'image/brincoinfantiltrevo.jpg'
   },
-   {
+  {
     id: '86',
     ativo: true,
-    name: 'Brinco argola infantil ponto de luz ',
+    name: 'Brinco argola infantil ponto de luz',
     category: 'Infantis',
     price: 'R$ 54,90',
-    tagline: '...',
-    desc: '...',
+    tagline: 'Brilho sutil e encaixe seguro para acompanhar cada momento.',
+    desc: 'Desenvolvida especialmente para o público infantil, esta argolinha compacta apresenta um delicado ponto de luz que oferece conforto absoluto e charme na medida certa.',
     image: 'image/brincoargolainfantil.jpg'
+  },
+  {
+    id: '87',
+    ativo: true,
+    name: 'Conjunto trevo zircônia',
+    category: 'Conjuntos',
+    price: 'R$ 139,90',
+    tagline: 'Harmonia e brilho intenso no símbolo clássico da sorte.',
+    desc: 'Composto por colar e par de brincos em formato de trevo cravejados com zircônias, este conjunto oferece elegância completa para transformar o visual ou presentear alguém especial.',
+    image: 'image/conjuntotrevozirconia.jpg'
   }
 ];
 
