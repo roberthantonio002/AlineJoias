@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#7A1426">
+<meta name="theme-color" content="#9B1C31">
 
 <!-- SEGURANÇA E PRIVACIDADE (COM PERMISSÃO PARA O GOOGLE ANALYTICS) -->
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https: https://www.google-analytics.com https://www.googletagmanager.com; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self';">
 
-<!-- GOOGLE ANALYTICS (G-6L52KDC3JQ) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-6L52KDC3JQ"></script>
-<script src="analytics.js" defer></script>
+<!-- AVISO DE COOKIES + GOOGLE ANALYTICS (G-6L52KDC3JQ)
+     O Analytics só é carregado depois que o visitante aceita (veja cookies.js) -->
+<script src="cookies.js" defer></script>
 
 <!-- TÍTULO E DESCRIÇÕES -->
 <title>Aline Joias | Catálogo de Natal 2026</title>
@@ -44,10 +44,10 @@
 {"@context":"https://schema.org","@type":"JewelryStore","name":"Aline Joias","url":"https://alinejoias.pages.dev/","image":"https://alinejoias.pages.dev/image/natal.webp","sameAs":["https://www.instagram.com/alineborges_acessoriosdeluxo"]}
 </script>
 
+<!-- FONTES: carregamento normal (o truque media="print" + onload é bloqueado pela CSP) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="natal.css">
 <script src="script.js" defer></script>
@@ -85,6 +85,7 @@
 
 <!-- BARRA DE BENEFÍCIOS -->
 <div class="benefits-bar">
+  <button type="button" class="benefits-toggle" id="benefitsToggle" aria-pressed="false" aria-label="Pausar a faixa de benefícios">❚❚</button>
   <div class="benefits-container">
     <div class="benefits-set">
       <span>✦ Curadoria e Exclusividade</span>
@@ -276,9 +277,7 @@
   <span class="logo">ALINE JOIAS</span>
   <p>© <span id="ano">2026</span> Aline Joias · Feito com cuidado e exclusividade.</p>
   <p class="footer-contact">WhatsApp: <a id="footerWpp" href="#" target="_blank" rel="noopener noreferrer"></a></p>
-  <p class="privacy-note">
-    Privacidade &amp; Segurança (LGPD): este catálogo digital não coleta dados pessoais identificáveis nem armazena informações financeiras. Utilizamos apenas o Google Analytics para estatísticas anónimas de acesso e melhoria da experiência de navegação. Todo atendimento é realizado diretamente pelos canais oficiais verificados.
-  </p>
+  <button type="button" class="link-cookies" id="abrirCookies">Preferências de cookies</button>
 </footer>
 
 </body>

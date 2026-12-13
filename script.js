@@ -8,6 +8,7 @@
 const NOME_LOJA = 'Aline Joias'; // usado na mensagem do botão geral do WhatsApp
 const WHATSAPP_NUMBER = '5549991023413'; // 55 + DDD + número, sem espaços
 const LIMITE_INICIAL = 4; // Quantidade de peças exibidas antes de clicar em "Ver mais"
+const PASSO_VER_MAIS = 12; // Quantas peças aparecem a cada clique em "Ver mais"
 const TEXTO_SEM_PRECO = 'Consulte o valor'; // Aparece quando a peça não tem preço
 
 /* ---------- INFORMAÇÕES DA LOJA (preencha o que a loja oferece) ----------
@@ -31,9 +32,9 @@ const INFO_LOJA = {
    Sem o campo price (ou price: ''), o site mostra "Consulte o valor".
 
    Modelo para uma peça nova (copie, cole antes do ] final e mude os dados;
-   não esqueça a vírgula depois da peça anterior):
+   não esqueça a vírgula depois da peça anterior; o id não pode se repetir):
    {
-     id: '21',
+     id: '106',
      ativo: true,
      name: 'Nome da peça',
      category: 'Brincos',
@@ -147,7 +148,7 @@ const products = [
   {
     id: '11',
     ativo: false,
-    name: 'Conjunto gota zircônia ',
+    name: 'Conjunto gota zircônia',
     category: 'Conjuntos',
     price: 'R$ 149,99',
     tagline: 'Harmonia perfeita entre colar e brincos com brilho da zircônia.',
@@ -344,7 +345,7 @@ const products = [
     desc: 'Uma joia cheia de significado e charme. Confeccionado em prata 925, seu design em formato de laços entrelaçados traz um toque romântico e sofisticado às mãos.',
     image: 'image/anelentre.jpg'
   },
-    {
+  {
     id: '31',
     ativo: true,
     name: 'Colar casal de filho',
@@ -507,7 +508,7 @@ const products = [
   {
     id: '47',
     ativo: true,
-    name: 'Brinco argola feche italiano',
+    name: 'Brinco argola fecho italiano',
     category: 'Brincos',
     price: 'R$ 54,98',
     tagline: 'Praticidade, segurança e acabamento impecável.',
@@ -866,8 +867,7 @@ const products = [
     desc: 'Em tamanho compacto e encantador, o trevinho com pedra ônix combina charme discreto, proteção simbólica e acabamento impecável.',
     image: 'image/brincotrevinho.jpg'
   },
-
- {
+  {
     id: '83',
     ativo: true,
     name: 'Brinco argola pérola',
@@ -880,7 +880,7 @@ const products = [
   {
     id: '84',
     ativo: true,
-    name: 'Brinco trevo madre pérola',
+    name: 'Brinco trevo madrepérola',
     category: 'Brincos',
     price: 'R$ 74,98',
     tagline: 'Delicadeza natural e sorte em um design icônico.',
@@ -916,6 +916,186 @@ const products = [
     tagline: 'Harmonia e brilho intenso no símbolo clássico da sorte.',
     desc: 'Composto por colar e par de brincos em formato de trevo cravejados com zircônias, este conjunto oferece elegância completa para transformar o visual ou presentear alguém especial.',
     image: 'image/conjuntotrevozirconia.jpg'
+  },
+  {
+    id: '88',
+    ativo: true,
+    name: 'Pulseira ponto de cristal',
+    category: 'Pulseiras',
+    price: 'R$ 119,98',
+    tagline: 'Brilho delicado e constante que acompanha o movimento do pulso.',
+    desc: 'Com pontos de cristal distribuídos ao longo da corrente, esta pulseira traz luminosidade na medida certa e caimento leve. Uma peça elegante e fácil de combinar no dia a dia ou em produções mais arrumadas.',
+    image: 'image/pulseiraponto.jpg'
+  },
+  {
+    id: '89',
+    ativo: true,
+    name: 'Colar luz',
+    category: 'Colares',
+    price: 'R$ 119,90',
+    tagline: 'Um ponto de brilho elegante para iluminar o colo.',
+    desc: 'Com proposta clean e refinada, o Colar Luz valoriza o decote com delicadeza e luminosidade equilibrada. Versátil para usar sozinho ou em composições com outras correntes.',
+    image: 'image/colarluz.jpg'
+  },
+  {
+    id: '90',
+    ativo: true,
+    name: 'Anel trevo',
+    category: 'Anéis',
+    price: 'R$ 99,90',
+    tagline: 'O charme clássico do trevo em um design cheio de significado.',
+    desc: 'Com formato de trevo que une delicadeza e personalidade, este anel traz um toque simbólico e sofisticado às mãos. Ideal para compor o visual diário ou presentear.',
+    image: 'image/aneltrevo.jpg'
+  },
+  {
+    id: '91',
+    ativo: true,
+    name: 'Anel meia aliança delicado',
+    category: 'Anéis',
+    price: 'R$ 89,90',
+    tagline: 'Elegância atemporal para destacar o visual com sutileza.',
+    desc: 'Com visual clássico e acabamento refinado, a meia aliança traz brilho equilibrado e conforto no uso. Uma escolha versátil para usar sozinha ou acompanhada de outros anéis.',
+    image: 'image/anelmeia.jpg'
+  },
+  {
+    id: '92',
+    ativo: true,
+    name: 'Anel entre laços cristal',
+    category: 'Anéis',
+    price: 'R$ 99,90',
+    tagline: 'Traços suaves e brilho cristalino em um desenho romântico.',
+    desc: 'O entrelaçado delicado ganha luminosidade com o toque cristalino, criando uma peça feminina e graciosa para as mãos. Perfeito para quem busca charme sem excessos.',
+    image: 'image/anelentrelacos.jpg'
+  },
+  {
+    id: '93',
+    ativo: true,
+    name: 'Anel meia aliança',
+    category: 'Anéis',
+    price: 'R$ 79,99',
+    tagline: 'Delicadeza e brilho discreto para o dia a dia.',
+    desc: 'Modelo de meia aliança com visual leve e fácil de combinar em diferentes produções. Uma peça coringa que adiciona elegância natural às mãos em qualquer ocasião.',
+    image: 'image/anelmeiaalianca.jpg'
+  },
+  {
+    id: '94',
+    ativo: true,
+    name: 'Conjunto coração cristal (modelo 2)',
+    category: 'Conjuntos',
+    price: 'R$ 129,98',
+    tagline: 'Romance e brilho cristalino em perfeita harmonia.',
+    desc: 'Composto por peças coordenadas em formato de coração com brilho cristalino, este conjunto traz unidade visual e delicadeza. Ótima opção para presentear ou valorizar produções especiais.',
+    image: 'image/conjuntocoracaocristal.jpg'
+  },
+  {
+    id: '95',
+    ativo: true,
+    name: 'Pulseira safira',
+    category: 'Pulseiras',
+    price: 'R$ 139,90',
+    tagline: 'A nobreza do tom safira em uma peça de presença refinada.',
+    desc: 'Com destaque para a tonalidade safira, esta pulseira combina sofisticação e um toque de cor marcante no pulso. Ideal para elevar looks clássicos ou noturnos com elegância.',
+    image: 'image/pulseirasafira.jpg'
+  },
+  {
+    id: '96',
+    ativo: true,
+    name: 'Pulseira coração',
+    category: 'Pulseiras',
+    price: 'R$ 139,90',
+    tagline: 'Afeto e feminilidade em um detalhe cheio de charme.',
+    desc: 'Com o simbolismo do coração em destaque, esta pulseira une delicadeza e presença suave no pulso. Uma semijoia afetiva para o dia a dia ou para presentear alguém querido.',
+    image: 'image/pulseiracoracao.jpg'
+  },
+  {
+    id: '97',
+    ativo: true,
+    name: 'Pulseira Angel',
+    category: 'Pulseiras',
+    price: 'R$ 139,98',
+    tagline: 'Leveza, brilho e sofisticação em cada detalhe.',
+    desc: 'A Pulseira Angel apresenta acabamento cuidado e design elegante que ilumina o pulso com suavidade. Uma peça marcante na medida certa para acompanhar diferentes estilos.',
+    image: 'image/pulseiraangel.jpg'
+  },
+  {
+    id: '98',
+    ativo: true,
+    name: 'Pulseira trevo ônix luz',
+    category: 'Pulseiras',
+    price: 'R$ 119,98',
+    tagline: 'O contraste marcante do ônix com pontos de brilho.',
+    desc: 'Unindo o formato de trevo, a profundidade do ônix e pontos de luz, esta pulseira entrega sofisticação e personalidade. Versátil para transitar entre o casual e o elegante.',
+    image: 'image/pulseiratrevo.jpg'
+  },
+  {
+    id: '99',
+    ativo: true,
+    name: 'Pulseira borboleta',
+    category: 'Pulseiras',
+    price: 'R$ 89,90',
+    tagline: 'Leveza e delicadeza inspiradas na natureza.',
+    desc: 'Com o charme gracioso da borboleta, esta pulseira traz um visual suave, feminino e cheio de encanto. Perfeita para composições leves no dia a dia.',
+    image: 'image/pulseiraborboleta.jpg'
+  },
+  {
+    id: '100',
+    ativo: true,
+    name: 'Colar coração vazado',
+    category: 'Colares',
+    price: 'R$ 89,90',
+    tagline: 'Romantismo leve com desenho vazado cheio de graça.',
+    desc: 'O pingente de coração vazado cria um efeito delicado e arejado no colo, trazendo feminilidade sem pesar no visual. Fácil de usar sozinho ou em mix de colares.',
+    image: 'image/colarcoracao.jpg'
+  },
+  {
+    id: '101',
+    ativo: true,
+    name: 'Pulseira estrela colorida',
+    category: 'Pulseiras',
+    price: 'R$ 75,98',
+    tagline: 'Um toque vibrante e alegre para iluminar o pulso.',
+    desc: 'Com estrelas coloridas que trazem leveza e descontração, esta pulseira adiciona um detalhe divertido e delicado ao visual. Ótima para o dia a dia ou para presentear.',
+    image: 'image/pulseiraestrela.jpg'
+  },
+  {
+    id: '102',
+    ativo: true,
+    name: 'Colar estrela colorida',
+    category: 'Colares',
+    price: 'R$ 99,98',
+    tagline: 'Cor e brilho sutil para trazer leveza ao visual.',
+    desc: 'Com o charme das estrelas em tons coloridos, este colar ilumina o colo com delicadeza e um toque criativo. Ideal para quem gosta de peças alegres e fáceis de combinar.',
+    image: 'image/colarestrela.jpg'
+  },
+  {
+    id: '103',
+    ativo: true,
+    name: 'Pulseira ponto de luz',
+    category: 'Pulseiras',
+    price: 'R$ 139,98',
+    tagline: 'Brilho refinado e clássico para qualquer ocasião.',
+    desc: 'Com ponto de luz de destaque e acabamento elegante, esta pulseira oferece brilho sutil e sofisticação atemporal. Uma peça essencial para acompanhar diferentes produções.',
+    image: 'image/pulseirapontodeluz.jpg'
+  },
+  {
+    id: '104',
+    ativo: true,
+    name: 'Pulseira olho de gato',
+    category: 'Pulseiras',
+    price: 'R$ 139,98',
+    tagline: 'Efeito luminoso singular e elegância marcante no pulso.',
+    desc: 'Com o brilho característico do efeito olho de gato, esta pulseira chama atenção pela profundidade e refinamento. Uma peça diferenciada para valorizar looks com estilo.',
+    image: 'image/pulseiraolho.jpg'
+  },
+  {
+    id: '105',
+    ativo: true,
+    name: 'Pulseira trevo ponto de luz',
+    category: 'Pulseiras',
+    price: 'R$ 99,98',
+    tagline: 'Simbolismo do trevo aliado ao brilho suave do ponto de luz.',
+    desc: 'Combinando a delicadeza do trevo com o brilho discreto do ponto de luz, esta pulseira traz elegância e significado ao pulso. Perfeita para uso diário ou para presentear.',
+    image: 'image/pulseiratrevoponto.jpg'
   }
 ];
 
@@ -949,8 +1129,9 @@ const modalWhatsapp = document.getElementById('modalWhatsappBtn');
 const modalClose = document.getElementById('modalClose');
 
 let activeCategory = 'Todas';
-let mostrarTodas = false;
+let quantidadeVisivel = LIMITE_INICIAL; // quantas peças estão à mostra (cresce a cada "Ver mais")
 let ultimoFoco = null;
+let fecharModalTimer = null;
 
 /* ---------- FUNÇÕES AUXILIARES ---------- */
 function escapeHTML(texto) {
@@ -991,11 +1172,33 @@ function numeroFormatado() {
   return m ? `(${m[1]}) ${m[2]}-${m[3]}` : `+${n}`;
 }
 
-/* ---------- FOTO INDISPONÍVEL ---------- */
+function movimentoReduzido() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+/* ---------- FOTO INDISPONÍVEL & TRANSIÇÃO DE IMAGEM ---------- */
+function marcarImagemCarregada(img) {
+  if (!img || !(img instanceof HTMLImageElement)) return;
+  requestAnimationFrame(() => img.classList.add('is-loaded'));
+}
+
 function trocarPorPlaceholder(img) {
   if (img.dataset.erro) return;
   img.dataset.erro = '1';
   img.src = IMG_INDISPONIVEL;
+  marcarImagemCarregada(img);
+}
+
+function prepararImagens(escopo = document) {
+  escopo.querySelectorAll('img[data-foto]').forEach(img => {
+    if (img.complete) {
+      if (img.naturalWidth === 0) trocarPorPlaceholder(img);
+      else marcarImagemCarregada(img);
+    } else {
+      img.addEventListener('load', () => marcarImagemCarregada(img), { once: true });
+      img.addEventListener('error', () => trocarPorPlaceholder(img), { once: true });
+    }
+  });
 }
 
 document.addEventListener('error', e => {
@@ -1018,15 +1221,22 @@ function renderFiltros() {
   `).join('');
 }
 
-function cardHTML(p) {
+// index = posição do card dentro do grupo que está entrando (define o atraso);
+// animar = false deixa o card aparecer direto, sem animação
+function cardHTML(p, index = 0, animar = true) {
   const id = escapeHTML(p.id);
   const nome = escapeHTML(p.name);
   const precoHTML = p.price
     ? `<p class="product-price">${escapeHTML(p.price)}</p>`
     : `<p class="product-price consult">${TEXTO_SEM_PRECO}</p>`;
 
+  // O atraso (--stagger-delay) é aplicado depois, via JavaScript, porque a CSP do site
+  // bloqueia o atributo style="" escrito direto no HTML.
+  const classe = animar ? 'product animate-in' : 'product';
+  const atributoAtraso = animar ? ` data-i="${index}"` : '';
+
   return `
-    <article class="product">
+    <article class="${classe}"${atributoAtraso}>
       <button type="button" class="product-img-wrap" data-open-modal="${id}" aria-label="Ver detalhes de ${nome}">
         <img src="${escapeHTML(p.image)}" alt="" loading="lazy" decoding="async" data-foto>
       </button>
@@ -1044,7 +1254,9 @@ function cardHTML(p) {
   `;
 }
 
-function renderProdutos() {
+// animarDesde: só os cards a partir dessa posição entram com animação.
+// 0 = todos animam | número = só os novos ("Ver mais") | Infinity = nenhum (busca, "Recolher")
+function renderProdutos(animarDesde = 0) {
   const busca = normalizar(searchInput.value.trim());
 
   const filtrados = products.filter(p => {
@@ -1054,24 +1266,34 @@ function renderProdutos() {
     return daCategoria && naBusca;
   });
 
-  // Se houver busca digitada, mostra todos os resultados encontrados; senão respeita o limite
+  // Se houver busca digitada, mostra todos os resultados encontrados; senão respeita a quantidade visível
   const usandoBusca = busca.length > 0;
-  const itensParaExibir = (mostrarTodas || usandoBusca)
-    ? filtrados
-    : filtrados.slice(0, LIMITE_INICIAL);
+  const itensParaExibir = usandoBusca ? filtrados : filtrados.slice(0, quantidadeVisivel);
 
   grid.innerHTML = itensParaExibir.length
-    ? itensParaExibir.map(cardHTML).join('')
+    ? itensParaExibir.map((p, idx) => cardHTML(p, idx - animarDesde, idx >= animarDesde)).join('')
     : '<p class="empty-msg">Nenhuma peça encontrada.</p>';
 
-  // Controla o botão de "Ver mais / Mostrar menos"
+  // Atraso escalonado (limitado aos 6 primeiros), aplicado pelo JavaScript
+  grid.querySelectorAll('.product[data-i]').forEach(card => {
+    const posicao = Math.min(Number(card.dataset.i), 5);
+    card.style.setProperty('--stagger-delay', `${posicao * 45}ms`);
+  });
+
+  prepararImagens(grid);
+
+  // Botões "Ver mais" / "Recolher" (não aparecem durante uma busca)
   if (!usandoBusca && filtrados.length > LIMITE_INICIAL) {
-    const restantes = filtrados.length - LIMITE_INICIAL;
-    loadMoreWrap.innerHTML = `
-      <button type="button" class="btn secondary" id="toggleExpandBtn">
-        ${mostrarTodas ? 'Recolher peças ▴' : `Ver mais peças (+${restantes}) ▾`}
-      </button>
-    `;
+    const restantes = filtrados.length - itensParaExibir.length;
+    let botoes = '';
+
+    if (restantes > 0) {
+      botoes += `<button type="button" class="btn secondary" data-acao="mais">Ver mais peças (+${Math.min(PASSO_VER_MAIS, restantes)}) ▾</button>`;
+    }
+    if (itensParaExibir.length > LIMITE_INICIAL) {
+      botoes += `<button type="button" class="btn secondary" data-acao="recolher">Recolher peças ▴</button>`;
+    }
+    loadMoreWrap.innerHTML = botoes;
   } else {
     loadMoreWrap.innerHTML = '';
   }
@@ -1106,6 +1328,48 @@ function configurarContato() {
   document.getElementById('wppNumber').textContent = numeroFormatado();
 }
 
+/* ---------- SCROLL REVEAL SUAVE ---------- */
+function iniciarScrollReveal() {
+  // A capa (.hero) fica de fora: ela é a primeira coisa que o visitante vê
+  // e não deve sumir e reaparecer quando o JavaScript carrega.
+  const secoes = [...document.querySelectorAll('section:not(.hero), .newsletter-banner')];
+  if (!secoes.length) return;
+
+  // Com "movimento reduzido" as seções ainda aparecem por fade (o CSS tira o deslocamento)
+  if (!('IntersectionObserver' in window)) {
+    secoes.forEach(s => s.classList.add('is-visible'));
+    return;
+  }
+
+  secoes.forEach(s => s.classList.add('reveal-section'));
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
+
+  secoes.forEach(s => observer.observe(s));
+
+  // Garante visibilidade ao navegar por links de âncora
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', () => {
+      const id = link.getAttribute('href').slice(1);
+      if (!id) return;
+      const destino = document.getElementById(id);
+      if (destino) {
+        const bloco = destino.matches('section, .newsletter-banner')
+          ? destino
+          : destino.closest('section, .newsletter-banner');
+        if (bloco) bloco.classList.add('is-visible');
+      }
+    });
+  });
+}
+
 /* ---------- MENU DE FILTROS ---------- */
 function setMenuFiltros(aberto) {
   filtersContainer.classList.toggle('active', aberto);
@@ -1115,7 +1379,7 @@ function setMenuFiltros(aberto) {
 
 function setCategory(cat) {
   activeCategory = cat;
-  mostrarTodas = false; // Reseta para o limite inicial ao trocar de categoria
+  quantidadeVisivel = LIMITE_INICIAL; // Volta ao limite inicial ao trocar de categoria
   renderFiltros();
   renderProdutos();
   setMenuFiltros(false);
@@ -1126,11 +1390,19 @@ function abrirModal(id, opener) {
   const produto = products.find(p => p.id === id && p.ativo !== false);
   if (!produto) return;
 
+  if (fecharModalTimer) {
+    clearTimeout(fecharModalTimer);
+    fecharModalTimer = null;
+  }
+
   ultimoFoco = opener || null;
 
   delete modalImg.dataset.erro;
+  modalImg.classList.remove('is-loaded');
   modalImg.src = produto.image;
   modalImg.alt = produto.name;
+  prepararImagens(modal);
+
   modalCategory.textContent = produto.category;
   modalTitle.textContent = produto.name;
   modalTagline.textContent = `“${produto.tagline}”`;
@@ -1147,8 +1419,20 @@ function abrirModal(id, opener) {
 function fecharModal() {
   modal.classList.remove('active');
   document.body.classList.remove('no-scroll');
-  if (ultimoFoco && ultimoFoco.isConnected) ultimoFoco.focus();
+
+  const focoRetorno = ultimoFoco;
   ultimoFoco = null;
+
+  if (movimentoReduzido()) {
+    if (focoRetorno && focoRetorno.isConnected) focoRetorno.focus();
+    return;
+  }
+
+  if (fecharModalTimer) clearTimeout(fecharModalTimer);
+  fecharModalTimer = setTimeout(() => {
+    fecharModalTimer = null;
+    if (focoRetorno && focoRetorno.isConnected) focoRetorno.focus();
+  }, 320);
 }
 
 // Mantém o foco do teclado (Tab) dentro da janela enquanto ela está aberta
@@ -1173,7 +1457,8 @@ function prenderFocoNoModal(e) {
 }
 
 /* ---------- EVENTOS ---------- */
-searchInput.addEventListener('input', renderProdutos);
+// Durante a busca os cards aparecem direto (sem reanimar a cada letra digitada)
+searchInput.addEventListener('input', () => renderProdutos(Infinity));
 
 filterToggle.addEventListener('click', () => {
   setMenuFiltros(!filtersContainer.classList.contains('active'));
@@ -1190,9 +1475,18 @@ grid.addEventListener('click', e => {
 });
 
 loadMoreWrap.addEventListener('click', e => {
-  if (e.target.closest('#toggleExpandBtn')) {
-    mostrarTodas = !mostrarTodas;
-    renderProdutos();
+  const botao = e.target.closest('[data-acao]');
+  if (!botao) return;
+
+  if (botao.dataset.acao === 'mais') {
+    const anterior = quantidadeVisivel;
+    quantidadeVisivel += PASSO_VER_MAIS;
+    renderProdutos(anterior); // só as peças novas entram animadas
+  } else {
+    quantidadeVisivel = LIMITE_INICIAL;
+    renderProdutos(Infinity);
+    const alvo = document.querySelector('.filter-bar');
+    if (alvo) alvo.scrollIntoView({ behavior: movimentoReduzido() ? 'auto' : 'smooth', block: 'start' });
   }
 });
 
@@ -1227,13 +1521,25 @@ renderFiltros();
 renderProdutos();
 renderInfoLoja();
 configurarContato();
-
-document.querySelectorAll('img[data-foto]').forEach(img => {
-  if (img.complete && img.naturalWidth === 0) trocarPorPlaceholder(img);
-});
+prepararImagens(document);
+iniciarScrollReveal();
 
 const anoEl = document.getElementById('ano');
 if (anoEl) anoEl.textContent = new Date().getFullYear();
+
+/* ---------- PAUSA DA FAIXA DE BENEFÍCIOS ---------- */
+(function () {
+  const barra = document.querySelector('.benefits-bar');
+  const botao = document.getElementById('benefitsToggle');
+  if (!barra || !botao) return;
+
+  botao.addEventListener('click', () => {
+    const pausado = barra.classList.toggle('is-paused');
+    botao.setAttribute('aria-pressed', String(pausado));
+    botao.setAttribute('aria-label', pausado ? 'Retomar a faixa de benefícios' : 'Pausar a faixa de benefícios');
+    botao.textContent = pausado ? '▶\uFE0E' : '❚❚';
+  });
+})();
 
 /* ---------- MENU DO CELULAR ---------- */
 (function () {
@@ -1282,8 +1588,9 @@ if (anoEl) anoEl.textContent = new Date().getFullYear();
       definir(false);
       const alvo = document.querySelector('.filter-bar');
       if (alvo) {
-        const suave = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        alvo.scrollIntoView({ behavior: suave ? 'smooth' : 'auto', block: 'start' });
+        const bloco = alvo.closest('section');
+        if (bloco) bloco.classList.add('is-visible');
+        alvo.scrollIntoView({ behavior: movimentoReduzido() ? 'auto' : 'smooth', block: 'start' });
       }
     });
   }
