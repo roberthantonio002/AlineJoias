@@ -85,7 +85,10 @@
 
 <!-- BARRA DE BENEFÍCIOS -->
 <div class="benefits-bar">
-  <button type="button" class="benefits-toggle" id="benefitsToggle" aria-pressed="false" aria-label="Pausar a faixa de benefícios">❚❚</button>
+  <button type="button" class="benefits-toggle" id="benefitsToggle" aria-pressed="false" aria-label="Pausar a faixa de benefícios">
+    <svg class="icone-pausa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+    <svg class="icone-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg>
+  </button>
   <div class="benefits-container">
     <div class="benefits-set">
       <span>✦ Curadoria e Exclusividade</span>
@@ -144,13 +147,49 @@
         <input type="text" id="searchInput" placeholder="Pesquisar peça..." maxlength="60" aria-label="Pesquisar peça">
       </div>
 
-      <div class="filter-dropdown-wrap">
-        <button type="button" class="btn-filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="categoryFilters">
-          Filtrar Coleção <span id="filterArrow" aria-hidden="true">▾</span>
+      <div class="filter-actions">
+        <div class="filter-dropdown-wrap">
+          <button type="button" class="btn-filter-toggle" id="sortToggle" aria-haspopup="listbox" aria-expanded="false" aria-controls="sortMenu">
+            <span id="sortLabel">Ordenar: padrão</span> <span id="sortArrow" aria-hidden="true">▾</span>
+          </button>
+          <div class="category-filters sort-menu" id="sortMenu" role="listbox" aria-label="Ordenar peças">
+            <button type="button" class="filter-chip active" role="option" aria-selected="true" data-sort="padrao">Padrão</button>
+            <button type="button" class="filter-chip" role="option" aria-selected="false" data-sort="menor">Menor preço</button>
+            <button type="button" class="filter-chip" role="option" aria-selected="false" data-sort="maior">Maior preço</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn-fav-toggle" id="favToggle" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> Favoritos <span class="fav-count" id="favCount">0</span>
         </button>
-        <div class="category-filters" id="categoryFilters"></div>
+
+        <div class="filter-dropdown-wrap">
+          <button type="button" class="btn-filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="categoryFilters">
+            Filtrar Coleção <span id="filterArrow" aria-hidden="true">▾</span>
+          </button>
+          <div class="category-filters" id="categoryFilters"></div>
+        </div>
       </div>
     </div>
+
+    <!-- AVISO DE FILTRO ATIVO + BOTÃO PARA VOLTAR A VER TODAS AS JOIAS -->
+    <div class="reset-bar" id="resetBar" hidden>
+      <p id="resetText"></p>
+      <button type="button" class="btn secondary" id="resetBtn">← Ver todas as joias</button>
+    </div>
+
+    <!-- LISTA DE FAVORITOS (aparece ao tocar em "Favoritos") -->
+    <div class="fav-bar" id="favBar" hidden>
+      <p id="favBarText"></p>
+      <div class="fav-bar-actions">
+        <a id="favWhatsapp" href="#" target="_blank" rel="noopener noreferrer" class="whatsapp-cta">
+          <img src="image/whatsapp.png" alt="" class="icon-whatsapp"> Enviar lista pelo WhatsApp
+        </a>
+        <button type="button" class="link-limpar" id="favClear">Limpar lista</button>
+      </div>
+    </div>
+
+    <p class="contador" id="contadorPecas" aria-live="polite" hidden></p>
 
     <div class="products" id="productsGrid"></div>
     <noscript>
@@ -189,6 +228,7 @@
   <!-- MODAL DE RESUMO DA PEÇA -->
   <div class="modal-overlay" id="productModal">
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="fav-btn modal-fav" id="modalFav" data-fav="" aria-pressed="false" aria-label="Favoritar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
       <button type="button" class="modal-close" id="modalClose" aria-label="Fechar janela">&times;</button>
       <div class="modal-img-wrap">
         <img id="modalImg" data-foto src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
@@ -202,6 +242,8 @@
         <a id="modalWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="whatsapp-cta">
           <img src="image/whatsapp.png" alt="" class="icon-whatsapp"> Consultar no WhatsApp
         </a>
+        <button type="button" class="btn secondary modal-share" id="modalShare">Copiar link da peça</button>
+        <span class="sr-only" id="modalShareMsg" role="status" aria-live="polite"></span>
       </div>
     </div>
   </div>
@@ -266,10 +308,25 @@
 
 </main>
 
-<!-- BOTÃO FLUTUANTE DO WHATSAPP -->
-<a id="wppFloat" class="wpp-float" href="#" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
-  <img src="image/whatsapp.png" alt="">
-</a>
+<!-- AVISO RÁPIDO (ex.: "Adicionada aos favoritos") -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span id="toastTexto"></span>
+  <button type="button" class="toast-acao" id="toastAcao" hidden>Ver lista</button>
+</div>
+
+<!-- BOTÕES FLUTUANTES: WhatsApp, favoritos e voltar ao topo -->
+<div class="flutuantes">
+  <a id="wppFloat" class="wpp-float" href="#" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
+    <img src="image/whatsapp.png" alt="">
+  </a>
+  <button type="button" class="fav-float" id="favFloat" aria-label="Ver meus favoritos" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    <span class="fav-count" id="favFloatCount">0</span>
+  </button>
+  <button type="button" class="to-top" id="toTop" aria-label="Voltar ao topo">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+</div>
 
 <!-- RODAPÉ -->
 <footer>
@@ -278,6 +335,7 @@
   <p>© <span id="ano">2026</span> Aline Joias · Feito com cuidado e exclusividade.</p>
   <p class="footer-contact">WhatsApp: <a id="footerWpp" href="#" target="_blank" rel="noopener noreferrer"></a></p>
   <button type="button" class="link-cookies" id="abrirCookies">Preferências de cookies</button>
+  <button type="button" class="link-cookies" id="alternarEfeitos">Reduzir animações</button>
 </footer>
 
 </body>

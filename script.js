@@ -1,5 +1,32 @@
 'use strict';
 
+// Os brilhos e movimentos ficam sempre ligados. Quem preferir pode desligar em "Reduzir animações"
+// (rodapé); a escolha fica salva neste navegador.
+(function () {
+  const CHAVE = 'alinejoias_efeitos';
+  const raiz = document.documentElement;
+  const botao = document.getElementById('alternarEfeitos');
+
+  function desligadoNoNavegador() {
+    try { return localStorage.getItem(CHAVE) === 'off'; } catch (e) { return false; }
+  }
+
+  function aplicar(desligar) {
+    raiz.classList.toggle('sem-efeitos', desligar);
+    if (botao) botao.textContent = desligar ? 'Ativar animações' : 'Reduzir animações';
+  }
+
+  aplicar(desligadoNoNavegador());
+
+  if (botao) {
+    botao.addEventListener('click', () => {
+      const desligar = !raiz.classList.contains('sem-efeitos');
+      try { localStorage.setItem(CHAVE, desligar ? 'off' : 'on'); } catch (e) { /* ignora */ }
+      aplicar(desligar);
+    });
+  }
+})();
+
 /* ==========================================================
    ALINE JOIAS · Catálogo
    ========================================================== */
@@ -10,6 +37,7 @@ const WHATSAPP_NUMBER = '5549991023413'; // 55 + DDD + número, sem espaços
 const LIMITE_INICIAL = 4; // Quantidade de peças exibidas antes de clicar em "Ver mais"
 const PASSO_VER_MAIS = 12; // Quantas peças aparecem a cada clique em "Ver mais"
 const TEXTO_SEM_PRECO = 'Consulte o valor'; // Aparece quando a peça não tem preço
+const CHAVE_FAVORITOS = 'alinejoias_favoritos'; // lista de favoritos (fica só no navegador da cliente)
 
 /* ---------- INFORMAÇÕES DA LOJA (preencha o que a loja oferece) ----------
    Só aparece no site o que estiver preenchido. Campo vazio ('') fica escondido.
@@ -980,7 +1008,7 @@ const products = [
   {
     id: '94',
     ativo: true,
-    name: 'Conjunto coração cristal (modelo 2)',
+    name: 'Conjunto coração cristal delicado',
     category: 'Conjuntos',
     price: 'R$ 129,98',
     tagline: 'Romance e brilho cristalino em perfeita harmonia.',
@@ -1127,11 +1155,42 @@ const modalPrice = document.getElementById('modalPrice');
 const modalDesc = document.getElementById('modalDesc');
 const modalWhatsapp = document.getElementById('modalWhatsappBtn');
 const modalClose = document.getElementById('modalClose');
+const modalFav = document.getElementById('modalFav');
+const modalShare = document.getElementById('modalShare');
+const modalShareMsg = document.getElementById('modalShareMsg');
+
+const sortToggle = document.getElementById('sortToggle');
+const sortMenu = document.getElementById('sortMenu');
+const sortLabel = document.getElementById('sortLabel');
+const sortArrow = document.getElementById('sortArrow');
+const favToggle = document.getElementById('favToggle');
+const favCount = document.getElementById('favCount');
+const favBar = document.getElementById('favBar');
+const favBarText = document.getElementById('favBarText');
+const favWhatsapp = document.getElementById('favWhatsapp');
+const favClear = document.getElementById('favClear');
+const secaoColecao = document.getElementById('colecao');
+const contador = document.getElementById('contadorPecas');
+const favFloat = document.getElementById('favFloat');
+const favFloatCount = document.getElementById('favFloatCount');
+const toast = document.getElementById('toast');
+const toastTexto = document.getElementById('toastTexto');
+const toastAcao = document.getElementById('toastAcao');
+const resetBar = document.getElementById('resetBar');
+const resetText = document.getElementById('resetText');
+const resetBtn = document.getElementById('resetBtn');
 
 let activeCategory = 'Todas';
 let quantidadeVisivel = LIMITE_INICIAL; // quantas peças estão à mostra (cresce a cada "Ver mais")
 let ultimoFoco = null;
 let fecharModalTimer = null;
+let ordenacao = 'padrao';
+let mostrarFavoritos = false;
+let pecaAbertaId = null;
+
+// Valor numérico de cada peça (para ordenar e filtrar por preço)
+products.forEach(p => { p._valor = valorNumerico(p.price); });
+let favoritos = carregarFavoritos();
 
 /* ---------- FUNÇÕES AUXILIARES ---------- */
 function escapeHTML(texto) {
@@ -1173,13 +1232,265 @@ function numeroFormatado() {
 }
 
 function movimentoReduzido() {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // true quando o visitante desligou as animações (rodapé): rolagens passam a ser instantâneas
+  return document.documentElement.classList.contains('sem-efeitos');
+}
+
+/* ---------- PREÇO, FAVORITOS E LINK DA PEÇA ---------- */
+const ICONE_CORACAO = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+const TEXTO_COPIAR = 'Copiar link da peça';
+const ROTULOS_ORDEM = { padrao: 'Ordenar: padrão', menor: 'Menor preço', maior: 'Maior preço' };
+
+function setMenuOrdenar(aberto) {
+  sortMenu.classList.toggle('active', aberto);
+  sortToggle.setAttribute('aria-expanded', String(aberto));
+  sortArrow.textContent = aberto ? '▴' : '▾';
+}
+
+// Deixa o rótulo do botão e a opção marcada iguais à ordenação atual
+function atualizarMenuOrdenar() {
+  sortLabel.textContent = ROTULOS_ORDEM[ordenacao];
+  sortMenu.querySelectorAll('[data-sort]').forEach(opcao => {
+    const ativa = opcao.dataset.sort === ordenacao;
+    opcao.classList.toggle('active', ativa);
+    opcao.setAttribute('aria-selected', String(ativa));
+  });
+}
+
+function produtoPorId(id) {
+  return products.find(p => p.id === id && p.ativo !== false);
+}
+
+// 'R$ 64,98' vira 64.98 (sem preço = null)
+function valorNumerico(preco) {
+  if (!preco) return null;
+  const n = parseFloat(String(preco).replace(/[^\d,]/g, '').replace(',', '.'));
+  return Number.isNaN(n) ? null : n;
+}
+
+function carregarFavoritos() {
+  try {
+    const salvo = JSON.parse(localStorage.getItem(CHAVE_FAVORITOS) || '[]');
+    if (Array.isArray(salvo)) return salvo.filter(id => typeof id === 'string' && produtoPorId(id));
+  } catch (e) { /* sem armazenamento: começa com a lista vazia */ }
+  return [];
+}
+
+function salvarFavoritos() {
+  try { localStorage.setItem(CHAVE_FAVORITOS, JSON.stringify(favoritos)); } catch (e) { /* ignora */ }
+}
+
+function aplicarEstadoFavorito(botao, ativo, nome) {
+  botao.classList.toggle('is-fav', ativo);
+  botao.setAttribute('aria-pressed', String(ativo));
+  botao.setAttribute('aria-label', ativo ? `Remover ${nome} dos favoritos` : `Favoritar ${nome}`);
+}
+
+// Deixa todos os corações (cards e janela da peça) iguais à lista salva
+function sincronizarBotoesFavorito() {
+  document.querySelectorAll('[data-fav]').forEach(botao => {
+    const p = produtoPorId(botao.dataset.fav);
+    if (p) aplicarEstadoFavorito(botao, favoritos.includes(p.id), p.name);
+  });
+}
+
+function alternarFavorito(id) {
+  const i = favoritos.indexOf(id);
+  const adicionou = i < 0;
+  if (adicionou) favoritos.push(id);
+  else favoritos.splice(i, 1);
+  salvarFavoritos();
+
+  if (mostrarFavoritos) renderProdutos(Infinity); // a peça desmarcada sai da lista
+  sincronizarBotoesFavorito();
+  atualizarBarraFavoritos();
+
+  if (adicionou) {
+    pulsarCoracao(id);
+    mostrarToast('Adicionada aos favoritos', 'Ver lista', entrarFavoritos);
+  } else {
+    mostrarToast('Removida dos favoritos');
+  }
+}
+
+function linkWhatsAppFavoritos() {
+  const lista = favoritos.map(produtoPorId).filter(Boolean);
+  const cabecalho = `Olá! Vim pelo catálogo da ${NOME_LOJA} e gostaria de consultar a disponibilidade destas peças:\n\n`;
+  let corpo = '';
+  let incluidas = 0;
+  for (const p of lista) {
+    const linha = `${incluidas + 1}. ${p.name}${p.price ? ` (${p.price})` : ''}\n`;
+    if (encodeURIComponent(cabecalho + corpo + linha).length > 3000) break;
+    corpo += linha;
+    incluidas++;
+  }
+  const resto = lista.length - incluidas;
+  const rodape = resto > 0 ? `\n... e mais ${resto} peça(s) da minha lista.` : '';
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(cabecalho + corpo + rodape)}`;
+}
+
+function atualizarBarraFavoritos() {
+  const n = favoritos.length;
+  favCount.textContent = String(n);
+  favToggle.setAttribute('aria-pressed', String(mostrarFavoritos));
+  favToggle.classList.toggle('active', mostrarFavoritos);
+  secaoColecao.classList.toggle('modo-favoritos', mostrarFavoritos); // esconde busca/filtros na tela de favoritos
+
+  favFloat.hidden = n === 0;
+  favFloatCount.textContent = String(n);
+  favFloat.setAttribute('aria-label', `Ver meus favoritos (${n})`);
+
+  const mostrarBarra = mostrarFavoritos && n > 0;
+  favBar.hidden = !mostrarBarra;
+  if (mostrarBarra) {
+    favBarText.textContent = n === 1 ? 'Você marcou 1 peça.' : `Você marcou ${n} peças.`;
+    favWhatsapp.href = linkWhatsAppFavoritos();
+  }
+}
+
+// Lista o que está filtrando o catálogo agora (categoria, favoritos, busca, ordem)
+function filtrosAtivos() {
+  const itens = [];
+  if (mostrarFavoritos) itens.push('seus favoritos');
+  else if (activeCategory !== 'Todas') itens.push(activeCategory);
+
+  const busca = searchInput.value.trim();
+  if (busca) itens.push(`busca “${busca}”`);
+
+  if (ordenacao === 'menor') itens.push('menor preço');
+  if (ordenacao === 'maior') itens.push('maior preço');
+  return itens;
+}
+
+function atualizarBarraReset() {
+  const itens = filtrosAtivos();
+  resetBar.hidden = itens.length === 0;
+  resetText.hidden = mostrarFavoritos; // na tela de favoritos só fica o botão de voltar
+  if (itens.length) resetText.textContent = `Mostrando: ${itens.join(' · ')}`;
+}
+
+// Volta ao catálogo completo: tira categoria, favoritos, busca e ordenação
+function resetarFiltros() {
+  activeCategory = 'Todas';
+  mostrarFavoritos = false;
+  ordenacao = 'padrao';
+  atualizarMenuOrdenar();
+  searchInput.value = '';
+  quantidadeVisivel = LIMITE_INICIAL;
+  renderFiltros();
+  renderProdutos();
+  setMenuFiltros(false);
+
+  const alvo = document.querySelector('.filter-bar');
+  if (alvo) alvo.scrollIntoView({ behavior: movimentoReduzido() ? 'auto' : 'smooth', block: 'start' });
+}
+
+// Cada card entra (fade + subida) quando aparece na tela; os que aparecem juntos entram em sequência
+let observadorCards = null;
+function observarCards() {
+  if (observadorCards) observadorCards.disconnect();
+  const novos = grid.querySelectorAll('.product.aguardando');
+  if (!novos.length) return;
+
+  if (!observadorCards) {
+    observadorCards = new IntersectionObserver(entradas => {
+      entradas
+        .filter(e => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
+        .forEach((entrada, k) => {
+          const card = entrada.target;
+          card.style.setProperty('--stagger-delay', `${Math.min(k, 5) * 70}ms`);
+          card.classList.remove('aguardando');
+          card.classList.add('animate-in');
+          observadorCards.unobserve(card);
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+  }
+  novos.forEach(card => observadorCards.observe(card));
+}
+
+// Aviso rápido na parte de baixo da tela
+let toastTimer = null;
+let toastAcaoFn = null;
+
+function esconderToast() {
+  toast.classList.remove('is-open');
+}
+
+function mostrarToast(texto, rotuloAcao, acao) {
+  toastTexto.textContent = texto;
+  toastAcaoFn = acao || null;
+  toastAcao.hidden = !acao;
+  if (acao) toastAcao.textContent = rotuloAcao;
+  toast.classList.add('is-open');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(esconderToast, 3600);
+}
+
+// Coração que "estoura" ao favoritar
+function pulsarCoracao(id) {
+  document.querySelectorAll('[data-fav]').forEach(botao => {
+    if (botao.dataset.fav !== id) return;
+    botao.classList.remove('pulsar');
+    void botao.offsetWidth; // reinicia a animação
+    botao.classList.add('pulsar');
+    botao.addEventListener('animationend', () => botao.classList.remove('pulsar'), { once: true });
+  });
+}
+
+// Abre a tela de favoritos (usado pelo botão "Favoritos", pelo coração flutuante e pelo aviso)
+function entrarFavoritos() {
+  if (modal.classList.contains('active')) fecharModal();
+  mostrarFavoritos = true;
+  searchInput.value = '';
+  ordenacao = 'padrao';
+  atualizarMenuOrdenar();
+  setMenuFiltros(false);
+  setMenuOrdenar(false);
+  quantidadeVisivel = LIMITE_INICIAL;
+  renderProdutos();
+  resetBar.scrollIntoView({ behavior: movimentoReduzido() ? 'auto' : 'smooth', block: 'start' });
+}
+
+function linkDaPeca(id) {
+  return `${location.origin}${location.pathname}#peca-${id}`;
+}
+
+function copiarTextoAntigo(texto) {
+  const campo = document.createElement('textarea');
+  campo.value = texto;
+  campo.setAttribute('readonly', '');
+  campo.classList.add('sr-only');
+  document.body.appendChild(campo);
+  campo.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  campo.remove();
+  return ok;
+}
+
+// Abre a peça quando o endereço termina em #peca-NUMERO (link compartilhado)
+function abrirPelaHash() {
+  const m = location.hash.match(/^#peca-(\d+)$/);
+  if (!m || pecaAbertaId === m[1]) return;
+  if (produtoPorId(m[1])) abrirModal(m[1], null);
+}
+
+function limparHashDaPeca() {
+  if (/^#peca-\d+$/.test(location.hash)) {
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* ignora */ }
+  }
 }
 
 /* ---------- FOTO INDISPONÍVEL & TRANSIÇÃO DE IMAGEM ---------- */
 function marcarImagemCarregada(img) {
   if (!img || !(img instanceof HTMLImageElement)) return;
-  requestAnimationFrame(() => img.classList.add('is-loaded'));
+  requestAnimationFrame(() => {
+    img.classList.add('is-loaded');
+    // Foto pronta: o brilho de "carregando" do quadro some
+    const quadro = img.closest('.product-img-wrap, .modal-img-wrap');
+    if (quadro) quadro.classList.add('foto-pronta');
+  });
 }
 
 function trocarPorPlaceholder(img) {
@@ -1230,13 +1541,15 @@ function cardHTML(p, index = 0, animar = true) {
     ? `<p class="product-price">${escapeHTML(p.price)}</p>`
     : `<p class="product-price consult">${TEXTO_SEM_PRECO}</p>`;
 
-  // O atraso (--stagger-delay) é aplicado depois, via JavaScript, porque a CSP do site
-  // bloqueia o atributo style="" escrito direto no HTML.
-  const classe = animar ? 'product animate-in' : 'product';
-  const atributoAtraso = animar ? ` data-i="${index}"` : '';
+  // Cards novos começam escondidos e entram, um por vez, quando aparecem na tela (veja observarCards)
+  const classe = animar && 'IntersectionObserver' in window ? 'product aguardando' : 'product';
+  const atributoAtraso = '';
+  const ehFav = favoritos.includes(p.id);
+  const rotuloFav = ehFav ? `Remover ${p.name} dos favoritos` : `Favoritar ${p.name}`;
 
   return `
     <article class="${classe}"${atributoAtraso}>
+      <button type="button" class="fav-btn${ehFav ? ' is-fav' : ''}" data-fav="${id}" aria-pressed="${ehFav}" aria-label="${escapeHTML(rotuloFav)}">${ICONE_CORACAO}</button>
       <button type="button" class="product-img-wrap" data-open-modal="${id}" aria-label="Ver detalhes de ${nome}">
         <img src="${escapeHTML(p.image)}" alt="" loading="lazy" decoding="async" data-foto>
       </button>
@@ -1247,7 +1560,7 @@ function cardHTML(p, index = 0, animar = true) {
         <p class="product-tagline">“${escapeHTML(p.tagline)}”</p>
         <p class="product-desc">${escapeHTML(p.desc)}</p>
         <a href="${linkWhatsApp(p)}" target="_blank" rel="noopener noreferrer" class="whatsapp-cta">
-          <img src="image/whatsapp.png" alt="" class="icon-whatsapp"> Consultar no WhatsApp
+          <img src="image/whatsapp.png" alt="" class="icon-whatsapp"> <span class="cta-longo">Consultar no WhatsApp</span><span class="cta-curto">Consultar</span>
         </a>
       </div>
     </article>
@@ -1261,29 +1574,47 @@ function renderProdutos(animarDesde = 0) {
 
   const filtrados = products.filter(p => {
     if (p.ativo === false) return false;
-    const daCategoria = activeCategory === 'Todas' || p.category === activeCategory;
-    const naBusca = normalizar(p.name).includes(busca) || normalizar(p.desc).includes(busca);
-    return daCategoria && naBusca;
+    if (mostrarFavoritos) {
+      if (!favoritos.includes(p.id)) return false;
+    } else if (activeCategory !== 'Todas' && p.category !== activeCategory) {
+      return false;
+    }
+    return normalizar(p.name).includes(busca) || normalizar(p.desc).includes(busca);
   });
 
-  // Se houver busca digitada, mostra todos os resultados encontrados; senão respeita a quantidade visível
-  const usandoBusca = busca.length > 0;
-  const itensParaExibir = usandoBusca ? filtrados : filtrados.slice(0, quantidadeVisivel);
+  // Peças sem preço ficam sempre por último
+  if (ordenacao === 'menor') filtrados.sort((a, b) => (a._valor ?? Infinity) - (b._valor ?? Infinity));
+  if (ordenacao === 'maior') filtrados.sort((a, b) => (b._valor ?? -Infinity) - (a._valor ?? -Infinity));
+
+  // Com busca ou na lista de favoritos, mostra tudo; senão respeita a quantidade visível
+  const mostrarTudo = busca.length > 0 || mostrarFavoritos;
+  const itensParaExibir = mostrarTudo ? filtrados : filtrados.slice(0, quantidadeVisivel);
+
+  const mensagemVazia = mostrarFavoritos && !favoritos.length
+    ? 'Você ainda não marcou nenhuma peça. Toque no coração para guardar as suas favoritas.'
+    : 'Nenhuma peça encontrada.';
 
   grid.innerHTML = itensParaExibir.length
     ? itensParaExibir.map((p, idx) => cardHTML(p, idx - animarDesde, idx >= animarDesde)).join('')
-    : '<p class="empty-msg">Nenhuma peça encontrada.</p>';
+    : `<p class="empty-msg">${mensagemVazia}</p>`;
 
-  // Atraso escalonado (limitado aos 6 primeiros), aplicado pelo JavaScript
-  grid.querySelectorAll('.product[data-i]').forEach(card => {
-    const posicao = Math.min(Number(card.dataset.i), 5);
-    card.style.setProperty('--stagger-delay', `${posicao * 45}ms`);
-  });
+  observarCards();
+
+  // Contador de peças
+  const total = filtrados.length;
+  if (mostrarFavoritos || total === 0) {
+    contador.hidden = true;
+  } else {
+    contador.hidden = false;
+    contador.textContent = itensParaExibir.length < total
+      ? `Mostrando ${itensParaExibir.length} de ${total} peças`
+      : (total === 1 ? '1 peça' : `${total} peças`);
+  }
 
   prepararImagens(grid);
 
-  // Botões "Ver mais" / "Recolher" (não aparecem durante uma busca)
-  if (!usandoBusca && filtrados.length > LIMITE_INICIAL) {
+  // Botões "Ver mais" / "Recolher" (não aparecem durante busca nem na lista de favoritos)
+  if (!mostrarTudo && filtrados.length > LIMITE_INICIAL) {
     const restantes = filtrados.length - itensParaExibir.length;
     let botoes = '';
 
@@ -1297,6 +1628,9 @@ function renderProdutos(animarDesde = 0) {
   } else {
     loadMoreWrap.innerHTML = '';
   }
+
+  atualizarBarraFavoritos();
+  atualizarBarraReset();
 }
 
 function renderInfoLoja() {
@@ -1380,6 +1714,7 @@ function setMenuFiltros(aberto) {
 function setCategory(cat) {
   activeCategory = cat;
   quantidadeVisivel = LIMITE_INICIAL; // Volta ao limite inicial ao trocar de categoria
+  mostrarFavoritos = false; // Escolher uma categoria sai da lista de favoritos
   renderFiltros();
   renderProdutos();
   setMenuFiltros(false);
@@ -1396,9 +1731,16 @@ function abrirModal(id, opener) {
   }
 
   ultimoFoco = opener || null;
+  pecaAbertaId = produto.id;
 
   delete modalImg.dataset.erro;
   modalImg.classList.remove('is-loaded');
+  const quadroFoto = modalImg.closest('.modal-img-wrap');
+  if (quadroFoto) quadroFoto.classList.remove('foto-pronta'); // volta o brilho de "carregando"
+  modalFav.dataset.fav = produto.id;
+  aplicarEstadoFavorito(modalFav, favoritos.includes(produto.id), produto.name);
+  modalShare.textContent = TEXTO_COPIAR;
+  modalShareMsg.textContent = '';
   modalImg.src = produto.image;
   modalImg.alt = produto.name;
   prepararImagens(modal);
@@ -1414,11 +1756,16 @@ function abrirModal(id, opener) {
   modal.classList.add('active');
   document.body.classList.add('no-scroll');
   modalClose.focus();
+
+  // O endereço passa a apontar para esta peça (dá para copiar e compartilhar)
+  try { history.replaceState(null, '', `#peca-${produto.id}`); } catch (e) { /* ignora */ }
 }
 
 function fecharModal() {
   modal.classList.remove('active');
   document.body.classList.remove('no-scroll');
+  pecaAbertaId = null;
+  limparHashDaPeca();
 
   const focoRetorno = ultimoFoco;
   ultimoFoco = null;
@@ -1461,6 +1808,7 @@ function prenderFocoNoModal(e) {
 searchInput.addEventListener('input', () => renderProdutos(Infinity));
 
 filterToggle.addEventListener('click', () => {
+  setMenuOrdenar(false);
   setMenuFiltros(!filtersContainer.classList.contains('active'));
 });
 
@@ -1470,9 +1818,84 @@ filtersContainer.addEventListener('click', e => {
 });
 
 grid.addEventListener('click', e => {
+  const coracao = e.target.closest('[data-fav]');
+  if (coracao) {
+    alternarFavorito(coracao.dataset.fav);
+    return;
+  }
   const gatilho = e.target.closest('[data-open-modal]');
   if (gatilho) abrirModal(gatilho.dataset.openModal, gatilho);
 });
+
+/* ---------- ORDENAR, PREÇO, FAVORITOS E LINK DA PEÇA ---------- */
+sortToggle.addEventListener('click', () => {
+  setMenuFiltros(false);
+  setMenuOrdenar(!sortMenu.classList.contains('active'));
+});
+
+sortMenu.addEventListener('click', e => {
+  const opcao = e.target.closest('[data-sort]');
+  if (!opcao) return;
+  ordenacao = opcao.dataset.sort;
+  quantidadeVisivel = LIMITE_INICIAL;
+  atualizarMenuOrdenar();
+  setMenuOrdenar(false);
+  renderProdutos();
+});
+
+resetBtn.addEventListener('click', resetarFiltros);
+
+favToggle.addEventListener('click', () => {
+  if (mostrarFavoritos) {
+    mostrarFavoritos = false;
+    quantidadeVisivel = LIMITE_INICIAL;
+    renderProdutos();
+  } else {
+    entrarFavoritos();
+  }
+});
+
+favFloat.addEventListener('click', entrarFavoritos);
+
+toastAcao.addEventListener('click', () => {
+  const acao = toastAcaoFn;
+  esconderToast();
+  if (acao) acao();
+});
+
+favClear.addEventListener('click', () => {
+  favoritos = [];
+  salvarFavoritos();
+  sincronizarBotoesFavorito();
+  renderProdutos(Infinity);
+});
+
+modalFav.addEventListener('click', () => {
+  if (pecaAbertaId) alternarFavorito(pecaAbertaId);
+});
+
+let copiarTimer = null;
+modalShare.addEventListener('click', async () => {
+  if (!pecaAbertaId) return;
+  const url = linkDaPeca(pecaAbertaId);
+  let copiou = false;
+  try {
+    await navigator.clipboard.writeText(url);
+    copiou = true;
+  } catch (e) {
+    copiou = copiarTextoAntigo(url);
+  }
+  modalShare.focus();
+  modalShare.textContent = copiou ? 'Link copiado ✓' : 'Não foi possível copiar';
+  modalShareMsg.textContent = copiou ? 'Link da peça copiado.' : 'Não foi possível copiar o link.';
+  clearTimeout(copiarTimer);
+  copiarTimer = setTimeout(() => {
+    modalShare.textContent = TEXTO_COPIAR;
+    modalShareMsg.textContent = '';
+  }, 2200);
+});
+
+window.addEventListener('hashchange', abrirPelaHash);
 
 loadMoreWrap.addEventListener('click', e => {
   const botao = e.target.closest('[data-acao]');
@@ -1498,6 +1921,7 @@ modal.addEventListener('click', e => {
 
 document.addEventListener('click', e => {
   if (!filterWrap.contains(e.target)) setMenuFiltros(false);
+  if (!sortToggle.parentElement.contains(e.target)) setMenuOrdenar(false);
 });
 
 document.addEventListener('keydown', e => {
@@ -1513,6 +1937,7 @@ document.addEventListener('keydown', e => {
     fecharModal();
   } else {
     setMenuFiltros(false);
+    setMenuOrdenar(false);
   }
 });
 
@@ -1523,9 +1948,32 @@ renderInfoLoja();
 configurarContato();
 prepararImagens(document);
 iniciarScrollReveal();
+abrirPelaHash(); // se o endereço for de uma peça (#peca-12), abre a janela dela
 
 const anoEl = document.getElementById('ano');
 if (anoEl) anoEl.textContent = new Date().getFullYear();
+
+/* ---------- VOLTAR AO TOPO ---------- */
+(function () {
+  const botao = document.getElementById('toTop');
+  const capa = document.getElementById('inicio');
+  if (!botao) return;
+
+  if (capa && 'IntersectionObserver' in window) {
+    // Aparece quando a capa sai da tela
+    new IntersectionObserver(([entrada]) => {
+      botao.classList.toggle('is-visible', !entrada.isIntersecting);
+    }).observe(capa);
+  } else {
+    window.addEventListener('scroll', () => {
+      botao.classList.toggle('is-visible', window.scrollY > 600);
+    }, { passive: true });
+  }
+
+  botao.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: movimentoReduzido() ? 'auto' : 'smooth' });
+  });
+})();
 
 /* ---------- PAUSA DA FAIXA DE BENEFÍCIOS ---------- */
 (function () {
@@ -1537,7 +1985,6 @@ if (anoEl) anoEl.textContent = new Date().getFullYear();
     const pausado = barra.classList.toggle('is-paused');
     botao.setAttribute('aria-pressed', String(pausado));
     botao.setAttribute('aria-label', pausado ? 'Retomar a faixa de benefícios' : 'Pausar a faixa de benefícios');
-    botao.textContent = pausado ? '▶\uFE0E' : '❚❚';
   });
 })();
 
