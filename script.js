@@ -1,5 +1,13 @@
 'use strict';
 
+// Carrega as fontes do Google sem bloquear a renderização inicial (compatível com a CSP)
+(function loadFontsAsync() {
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap';
+  document.head.appendChild(link);
+})();
+
 // Os brilhos e movimentos ficam sempre ligados. Quem preferir pode desligar em "Reduzir animações"
 // (rodapé); a escolha fica salva neste navegador.
 (function () {
@@ -1551,7 +1559,7 @@ function cardHTML(p, index = 0, animar = true) {
     <article class="${classe}"${atributoAtraso}>
       <button type="button" class="fav-btn${ehFav ? ' is-fav' : ''}" data-fav="${id}" aria-pressed="${ehFav}" aria-label="${escapeHTML(rotuloFav)}">${ICONE_CORACAO}</button>
       <button type="button" class="product-img-wrap" data-open-modal="${id}" aria-label="Ver detalhes de ${nome}">
-        <img src="${escapeHTML(p.image)}" alt="" loading="lazy" decoding="async" data-foto>
+        <img src="${escapeHTML(p.image)}" alt="" width="400" height="300" loading="lazy" decoding="async" data-foto>
       </button>
       <div class="product-info">
         <span class="product-category">${escapeHTML(p.category)}</span>
@@ -1560,7 +1568,7 @@ function cardHTML(p, index = 0, animar = true) {
         <p class="product-tagline">“${escapeHTML(p.tagline)}”</p>
         <p class="product-desc">${escapeHTML(p.desc)}</p>
         <a href="${linkWhatsApp(p)}" target="_blank" rel="noopener noreferrer" class="whatsapp-cta">
-          <img src="image/whatsapp.png" alt="" class="icon-whatsapp"> <span class="cta-longo">Consultar no WhatsApp</span><span class="cta-curto">Consultar</span>
+          <img src="image/whatsapp.png" alt="" width="22" height="22" class="icon-whatsapp"> <span class="cta-longo">Consultar no WhatsApp</span><span class="cta-curto">Consultar</span>
         </a>
       </div>
     </article>

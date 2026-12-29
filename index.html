@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#65351F">
+<meta name="theme-color" content="#C99B46">
 
 <!-- SEGURANÇA E PRIVACIDADE (COM PERMISSÃO PARA O GOOGLE ANALYTICS) -->
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -41,10 +41,11 @@
 {"@context":"https://schema.org","@type":"JewelryStore","name":"Aline Joias","url":"https://alinejoias.pages.dev/","image":"https://alinejoias.pages.dev/image/brincoargolaquadradam.jpg","sameAs":["https://www.instagram.com/alineborges_acessoriosdeluxo"]}
 </script>
 
-<!-- FONTES: carregamento normal (o truque media="print" + onload é bloqueado pela CSP) -->
+<!-- PRÉ-CONEXÃO E PRIORIDADE PARA LCP -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=1800" fetchpriority="high">
+
 <link rel="stylesheet" href="style.css">
 <script src="script.js" defer></script>
 </head>
@@ -169,7 +170,7 @@
       <p id="favBarText"></p>
       <div class="fav-bar-actions">
         <a id="favWhatsapp" href="#" target="_blank" rel="noopener noreferrer" class="whatsapp-cta">
-          <img src="image/whatsapp.png" alt="" class="icon-whatsapp"> Enviar lista pelo WhatsApp
+          <img src="image/whatsapp.png" alt="" width="22" height="22" class="icon-whatsapp"> Enviar lista pelo WhatsApp
         </a>
         <button type="button" class="link-limpar" id="favClear">Limpar lista</button>
       </div>
@@ -205,7 +206,7 @@
 
     <div class="how-cta">
       <a id="wppGeral" href="#" target="_blank" rel="noopener noreferrer" class="whatsapp-cta">
-        <img src="image/whatsapp.png" alt="" class="icon-whatsapp"> Falar no WhatsApp
+        <img src="image/whatsapp.png" alt="" width="22" height="22" class="icon-whatsapp"> Falar no WhatsApp
       </a>
       <p class="wpp-number">WhatsApp: <span id="wppNumber"></span></p>
     </div>
@@ -226,7 +227,7 @@
         <p class="modal-desc" id="modalDesc"></p>
         <p class="modal-price" id="modalPrice"></p>
         <a id="modalWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="whatsapp-cta">
-          <img src="image/whatsapp.png" alt="" class="icon-whatsapp"> Consultar no WhatsApp
+          <img src="image/whatsapp.png" alt="" width="22" height="22" class="icon-whatsapp"> Consultar no WhatsApp
         </a>
         <button type="button" class="btn secondary modal-share" id="modalShare">Copiar link da peça</button>
         <span class="sr-only" id="modalShareMsg" role="status" aria-live="polite"></span>
@@ -239,6 +240,8 @@
     <img
       src="image/vendedora.jpg"
       alt="Aline Borges, criadora da marca"
+      width="600"
+      height="600"
       data-foto
       loading="lazy"
       decoding="async"
@@ -253,10 +256,10 @@
       </p>
       <div class="social-actions">
         <a href="https://www.instagram.com/aline_a_borges_" target="_blank" rel="noopener noreferrer" class="btn secondary">
-          <img src="image/instagram.png" alt="" class="icon-instagram"> Perfil Particular da Aline
+          <img src="image/instagram.png" alt="" width="22" height="22" class="icon-instagram"> Perfil Particular da Aline
         </a>
         <a href="https://www.instagram.com/alineborges_acessoriosdeluxo" target="_blank" rel="noopener noreferrer" class="btn">
-          <img src="image/instagram.png" alt="" class="icon-instagram"> Instagram da Loja
+          <img src="image/instagram.png" alt="" width="22" height="22" class="icon-instagram"> Instagram da Loja
         </a>
       </div>
     </div>
@@ -288,7 +291,7 @@
     <h3>Quer nos acompanhar nas redes sociais e receber todas as nossas novidades?</h3>
     <p>Fique por dentro dos lançamentos exclusivos, bastidores e coleções limitadas.</p>
     <a href="https://www.instagram.com/alineborges_acessoriosdeluxo" target="_blank" rel="noopener noreferrer" class="btn">
-      <img src="image/instagram.png" alt="" class="icon-instagram"> Instagram da Loja
+      <img src="image/instagram.png" alt="" width="22" height="22" class="icon-instagram"> Instagram da Loja
     </a>
   </div>
 
@@ -303,7 +306,7 @@
 <!-- BOTÕES FLUTUANTES: WhatsApp, favoritos e voltar ao topo -->
 <div class="flutuantes">
   <a id="wppFloat" class="wpp-float" href="#" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
-    <img src="image/whatsapp.png" alt="">
+    <img src="image/whatsapp.png" alt="" width="24" height="24">
   </a>
   <button type="button" class="fav-float" id="favFloat" aria-label="Ver meus favoritos" hidden>
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
