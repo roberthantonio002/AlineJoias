@@ -25,6 +25,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 120px; /* evita o cabeçalho fixo cobrir o título da seção */
+  overflow-x: clip;
 }
 
 body {
@@ -35,6 +36,7 @@ body {
   font-size: 15px;
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 body.no-scroll { overflow: hidden; } /* trava a rolagem com o modal aberto */
@@ -328,7 +330,7 @@ nav a:hover { color: var(--dourado-escuro); }
   letter-spacing: 1.5px;
   border-radius: 3px;
   gap: 10px;
-  white-space: nowrap; /* impede o texto de quebrar em duas linhas */
+  white-space: nowrap;
   transition: all 0.25s var(--ease-editorial);
 }
 
@@ -341,7 +343,7 @@ nav a:hover { color: var(--dourado-escuro); }
   vertical-align: middle;
   object-fit: contain;
   display: inline-block;
-  transform: scale(1.35); /* mesmo tamanho visual do ícone do Instagram */
+  transform: scale(1.35);
 }
 
 /* ---------- SEÇÕES GERAIS ---------- */
@@ -499,7 +501,6 @@ section { padding: 85px 8%; }
   border-color: var(--dourado);
 }
 
-/* A foto é um <button>, para abrir também pelo teclado */
 .product-img-wrap {
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -536,7 +537,6 @@ section { padding: 85px 8%; }
 .product-img-wrap:hover::after,
 .product-img-wrap:focus-visible::after { opacity: 1; }
 
-/* Escopo restrito à foto, para não afetar o ícone do WhatsApp */
 .product-img-wrap img {
   width: 100%;
   height: 100%;
@@ -844,7 +844,7 @@ footer p { letter-spacing: 1px; opacity: 0.9; }
   gap: 20px;
   max-width: 960px;
   margin: 0 auto 40px;
-  align-items: stretch; /* Alinha perfeitamente a altura dos blocos */
+  align-items: stretch;
 }
 
 .store-info:empty { display: none; }
@@ -872,8 +872,9 @@ footer p { letter-spacing: 1px; opacity: 0.9; }
   z-index: 0;
   width: 44px;
   height: 44px;
+  flex-shrink: 0;
   border-radius: 50%;
-  background: #169B48; /* verde do WhatsApp, com contraste suficiente para o ícone branco */
+  background: #169B48;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -962,8 +963,6 @@ footer .footer-contact a:hover { text-decoration: underline; }
 /* ---------- ORDENAR, PREÇO E FAVORITOS ---------- */
 .filter-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 
-
-/* Pesquisa, ordenação, favoritos e filtro: mesma altura, texto centralizado */
 .search-box input,
 .btn-fav-toggle,
 .btn-filter-toggle { height: 48px; }
@@ -1055,6 +1054,7 @@ footer .footer-contact a:hover { text-decoration: underline; }
   position: relative;
   width: 44px;
   height: 44px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1076,8 +1076,7 @@ footer .footer-contact a:hover { text-decoration: underline; }
 .to-top:hover { background: var(--offwhite); }
 .to-top svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
-/* ---------- BRILHOS E MOVIMENTOS EXTRAS (sempre ligados; quem preferir desliga em "Reduzir animações", no rodapé) ---------- */
-/* Fundo da foto enquanto ela carrega */
+/* ---------- BRILHOS E MOVIMENTOS EXTRAS ---------- */
 .product-img-wrap:not(.foto-pronta),
 .modal-img-wrap:not(.foto-pronta) { background: #F3EDE0; }
 
@@ -1108,7 +1107,6 @@ footer .footer-contact a:hover { text-decoration: underline; }
 .product-img-wrap:not(.foto-pronta)::before,
 .modal-img-wrap:not(.foto-pronta)::before { animation: brilhoFoto 1.4s ease-in-out infinite; }
 
-/* Brilho que passa pelos botões: ao passar o mouse e, na capa, de tempos em tempos */
 .btn,
 .whatsapp-cta { position: relative; overflow: hidden; }
 
@@ -1133,7 +1131,6 @@ footer .footer-contact a:hover { text-decoration: underline; }
 
 .hero .btn::after { animation: brilhoBotao 7s var(--ease-editorial) 2s infinite; }
 
-/* Brilho que atravessa o título da capa (uma passada rápida a cada 9 segundos) */
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
   .hero h1 {
     background: linear-gradient(100deg, #fff 0%, #fff 42%, #F9E3B4 50%, #fff 58%, #fff 100%);
@@ -1149,7 +1146,6 @@ footer .footer-contact a:hover { text-decoration: underline; }
   }
 }
 
-/* Anel suave que pulsa atrás do botão flutuante do WhatsApp */
 .wpp-float::before {
   content: '';
   position: absolute;
@@ -1169,7 +1165,7 @@ footer .footer-contact a:hover { text-decoration: underline; }
   padding-left: 58px;
   padding-right: 58px;
   text-align: center;
-  white-space: nowrap; /* o texto do botão não quebra em duas linhas */
+  white-space: nowrap;
 }
 
 .social-actions .btn .icon-instagram,
@@ -1183,7 +1179,6 @@ footer .footer-contact a:hover { text-decoration: underline; }
   transform: translateY(-50%) scale(1.5);
 }
 
-/* Telas pequenas: texto um pouco menor para caber em uma linha só */
 @media (max-width: 480px) {
   .social-actions .btn,
   .newsletter-banner .btn {
@@ -1204,7 +1199,6 @@ footer .footer-contact a:hover { text-decoration: underline; }
   }
 }
 
-/* Menus de ordenar e de filtrar: opções centralizadas, do mesmo tamanho do botão */
 .category-filters .filter-chip { text-align: center; }
 .sort-menu { left: 0; right: 0; min-width: 0; transform-origin: top center; }
 
@@ -1221,7 +1215,6 @@ footer .footer-contact a:hover { text-decoration: underline; }
 .reset-bar[hidden] { display: none; }
 .reset-bar p[hidden] { display: none; }
 
-/* Na tela de favoritos some a barra de busca, ordenação e filtros */
 #colecao.modo-favoritos .filter-bar { display: none; }
 
 .link-limpar {
@@ -1240,19 +1233,22 @@ footer .footer-contact a:hover { text-decoration: underline; }
 /* ---------- BOTÕES FLUTUANTES, AVISO RÁPIDO, CONTADOR E CORAÇÃO QUE PULSA ---------- */
 .flutuantes {
   position: fixed;
-  right: 18px;
-  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  right: max(16px, env(safe-area-inset-right, 16px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   z-index: 90;
   display: flex;
-  flex-direction: column-reverse; /* o primeiro (WhatsApp) fica embaixo */
+  flex-direction: column-reverse;
   align-items: center;
   gap: 12px;
+  padding-top: 6px;
+  padding-right: 4px;
 }
 
 .fav-float {
   position: relative;
   width: 44px;
   height: 44px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1268,13 +1264,13 @@ footer .footer-contact a:hover { text-decoration: underline; }
 .fav-float[hidden] { display: none; }
 .fav-float:hover { background: var(--offwhite); }
 .fav-float svg { width: 22px; height: 22px; fill: currentColor; stroke: currentColor; stroke-width: 2; }
-.fav-float .fav-count { position: absolute; top: -6px; right: -6px; }
+.fav-float .fav-count { position: absolute; top: -4px; right: -4px; }
 
 .toast {
   position: fixed;
-  left: 18px;
-  right: 78px; /* deixa livres os botões flutuantes */
-  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  left: max(16px, env(safe-area-inset-left, 16px));
+  right: 78px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   max-width: 420px;
   z-index: 1100;
   display: flex;
@@ -1314,10 +1310,8 @@ footer .footer-contact a:hover { text-decoration: underline; }
 .contador { text-align: center; font-size: 13px; color: #5A5550; margin-bottom: 20px; }
 .contador[hidden] { display: none; }
 
-/* Cards escondidos até aparecerem na tela (entram um por vez) */
 .product.aguardando { opacity: 0; }
 
-/* Coração que "estoura" ao favoritar */
 @keyframes surgir {
   from { opacity: 0; transform: scale(.6); }
   to   { opacity: 1; transform: scale(1); }
@@ -1346,22 +1340,20 @@ footer .footer-contact a:hover { text-decoration: underline; }
 
 /* ---------- RESPONSIVIDADE ---------- */
 @media (max-width: 768px) {
-  html { scroll-padding-top: 84px; } /* altura do cabeçalho compacto */
+  html { scroll-padding-top: 84px; }
 
-  /* Cabeçalho compacto: título centralizado e botão de menu à direita */
   header {
     display: grid;
-    grid-template-columns: 44px 1fr 44px; /* espaço vazio | título centralizado | botão */
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
     align-items: center;
-    padding: 12px 20px;
+    padding: 12px 16px;
   }
   .logo-wrap { grid-column: 2; grid-row: 1; align-items: center; text-align: center; }
   .brand-tag { font-size: 8px; letter-spacing: 2px; padding-left: 2px; line-height: 1.4; }
   .logo { font-size: 26px; padding-left: 3px; line-height: 1.15; }
 
-  .menu-toggle { display: flex; grid-column: 3; grid-row: 1; }
+  .menu-toggle { display: flex; grid-column: 3; grid-row: 1; justify-self: end; }
 
-  /* Menu em lista, aberto sob o cabeçalho */
   nav {
     display: none;
     position: absolute;
@@ -1375,6 +1367,8 @@ footer .footer-contact a:hover { text-decoration: underline; }
     background: var(--branco);
     border-bottom: 1px solid var(--dourado-claro);
     box-shadow: 0 14px 24px rgba(101, 53, 31, .1);
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
   }
 
   nav.open { display: flex; }
@@ -1382,10 +1376,6 @@ footer .footer-contact a:hover { text-decoration: underline; }
   nav a { padding: 16px 24px; font-size: 13px; border-bottom: 1px solid var(--offwhite); }
   nav a:last-child { border-bottom: 0; }
 
-  /* Se a lista ficar maior que a tela, o menu rola */
-  nav { max-height: calc(100vh - 80px); overflow-y: auto; }
-
-  /* "Coleção" vira um botão que abre as categorias */
   .nav-colecao-link { display: none; }
   .nav-colecao-mobile { display: block; border-bottom: 1px solid var(--offwhite); }
 
@@ -1465,19 +1455,16 @@ footer .footer-contact a:hover { text-decoration: underline; }
   .notfound h1 { font-size: 38px; }
 }
 
-/* Celulares bem pequenos: o título do cabeçalho precisa caber entre os dois lados */
 @media (max-width: 340px) {
   .brand-tag { font-size: 7px; letter-spacing: 1px; padding-left: 1px; }
   .logo { font-size: 23px; letter-spacing: 2px; padding-left: 2px; }
 }
 
-/* Telas muito estreitas: o botão do WhatsApp (sem quebra de linha) precisa caber */
 @media (max-width: 400px) {
   .whatsapp-cta { padding: 15px 12px; letter-spacing: 1px; }
   .product-info { padding: 24px; }
 }
 
-/* Celulares: peças em duas colunas, cards compactos (foto, nome, preço e botão) */
 .cta-curto { display: none; }
 
 @media (max-width: 600px) {
@@ -1496,7 +1483,7 @@ footer .footer-contact a:hover { text-decoration: underline; }
   .fav-btn { top: 6px; right: 6px; }
 }
 
-/* ---------- REDUZIR ANIMAÇÕES (botão no rodapé; fica salvo no navegador) ---------- */
+/* ---------- REDUZIR ANIMAÇÕES ---------- */
 html.sem-efeitos *,
 html.sem-efeitos *::before,
 html.sem-efeitos *::after {
