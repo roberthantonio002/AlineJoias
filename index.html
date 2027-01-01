@@ -44,7 +44,8 @@
 <!-- PRÉ-CONEXÃO E PRIORIDADE PARA LCP -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=1800" fetchpriority="high">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=800&q=65&auto=format&fit=crop" media="(max-width: 768px)" fetchpriority="high">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=1600&q=70&auto=format&fit=crop" media="(min-width: 769px)" fetchpriority="high">
 
 <link rel="stylesheet" href="style.css">
 <script src="script.js" defer></script>
@@ -218,7 +219,7 @@
       <button type="button" class="fav-btn modal-fav" id="modalFav" data-fav="" aria-pressed="false" aria-label="Favoritar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
       <button type="button" class="modal-close" id="modalClose" aria-label="Fechar janela">&times;</button>
       <div class="modal-img-wrap">
-        <img id="modalImg" data-foto src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+        <img id="modalImg" width="400" height="400" data-foto src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
       </div>
       <div class="modal-content">
         <span class="modal-category" id="modalCategory"></span>

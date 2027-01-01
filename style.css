@@ -1495,3 +1495,9 @@ html.sem-efeitos *::after {
 html.sem-efeitos .product.aguardando { opacity: 1; }
 html.sem-efeitos .fav-btn.pulsar::after,
 html.sem-efeitos .wpp-float::before { display: none; }
+/* correcoes-pagespeed */
+.hero { background: linear-gradient(rgba(42,41,40,.45), rgba(42,41,40,.45)), url('https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=1600&q=70&auto=format&fit=crop') center/cover; }
+@media (max-width: 768px) {
+  .hero { background-image: linear-gradient(rgba(42,41,40,.45), rgba(42,41,40,.45)), url('https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=800&q=65&auto=format&fit=crop'); }
+}
+.hero h1 { animation: none; }
